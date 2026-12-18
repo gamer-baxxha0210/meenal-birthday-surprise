@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +116,7 @@ button:hover {transform:translateY(-3px);}
   padding:clamp(25px,5vw,45px);
   border:2px solid #f4c5d3;
   border-radius:8px 25px 8px 25px;
-  background:rgba(255,250,247,.94);
+  background:linear-gradient(rgba(255,250,247,.94),rgba(255,250,247,.94));
   box-shadow:0 8px 25px rgba(130,70,90,.1);
 }
 
@@ -181,10 +180,11 @@ button:hover {transform:translateY(-3px);}
 
 .hanging-gallery {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:18px;
-  margin:30px auto;
-  max-width:480px;
+  margin:40px auto 30px;
+  max-width:600px;
+  align-items:start;
 }
 
 .hanging-frame {
@@ -200,6 +200,11 @@ button:hover {transform:translateY(-3px);}
 .hanging-frame:nth-child(2) {
   animation-delay:-.8s;
   margin-top:5px;
+}
+
+.hanging-frame:nth-child(3) {
+  animation-delay:-1.5s;
+  margin-top:45px;
 }
 
 .hanging-frame::before {
@@ -225,12 +230,11 @@ button:hover {transform:translateY(-3px);}
   to {rotate:2deg;}
 }
 
-/* Heart gallery */
+/* Heart-shaped gallery */
 
 .heart-gallery {
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  grid-template-rows:repeat(4,minmax(70px,1fr));
   gap:7px;
   width:min(660px,100%);
   margin:28px auto;
@@ -250,22 +254,22 @@ button:hover {transform:translateY(-3px);}
   animation:heartbeat 2.4s ease-in-out infinite;
 }
 
-/* 4 / 5 / 4 / 1 tiles form a heart */
+/* Heart shape: 4 photos, 5 photos, 3 photos */
 
 .heart-gallery .heart-item:nth-child(1) {grid-area:1/1;}
 .heart-gallery .heart-item:nth-child(2) {grid-area:1/2;}
 .heart-gallery .heart-item:nth-child(3) {grid-area:1/4;}
 .heart-gallery .heart-item:nth-child(4) {grid-area:1/5;}
+
 .heart-gallery .heart-item:nth-child(5) {grid-area:2/1;}
 .heart-gallery .heart-item:nth-child(6) {grid-area:2/2;}
 .heart-gallery .heart-item:nth-child(7) {grid-area:2/3;}
 .heart-gallery .heart-item:nth-child(8) {grid-area:2/4;}
 .heart-gallery .heart-item:nth-child(9) {grid-area:2/5;}
-.heart-gallery .heart-item:nth-child(10) {grid-area:3/1;}
-.heart-gallery .heart-item:nth-child(11) {grid-area:3/2;}
-.heart-gallery .heart-item:nth-child(12) {grid-area:3/3;}
-.heart-gallery .heart-item:nth-child(13) {grid-area:3/4;}
-.heart-gallery .heart-item:nth-child(14) {grid-area:4/3;}
+
+.heart-gallery .heart-item:nth-child(10) {grid-area:3/2;}
+.heart-gallery .heart-item:nth-child(11) {grid-area:3/3;}
+.heart-gallery .heart-item:nth-child(12) {grid-area:3/4;}
 
 .heart-gallery video.heart-item {cursor:pointer;}
 
@@ -353,8 +357,6 @@ input {
   margin-top:20px;
 }
 
-/* Music button */
-
 .music-control {
   position:fixed;
   z-index:30;
@@ -368,14 +370,8 @@ input {
 @media(max-width:520px) {
   .hanging-gallery {gap:8px;}
   .hanging-frame {padding:6px 6px 10px;}
-  .heart-gallery {
-    gap:4px;
-    grid-template-rows:repeat(4,minmax(48px,1fr));
-  }
-  .heart-gallery .heart-item {
-    border-width:2px;
-    border-radius:9px;
-  }
+  .heart-gallery {gap:4px;}
+  .heart-gallery .heart-item {border-width:2px;border-radius:9px;}
   .card {border-radius:22px;}
 }
 </style>
@@ -385,8 +381,7 @@ input {
 
 <!-- BACKGROUND SONG -->
 <audio id="birthdaySong" loop preload="auto">
-  <source src="./audio.mp3" type="audio/mpeg">
-  Your browser does not support audio playback.
+  <source src="./audio.mp3.mpeg" type="audio/mpeg">
 </audio>
 
 <button class="music-control" id="musicButton"
@@ -491,23 +486,25 @@ onclick="toggleMusic()" style="display:none">
   </div>
 </section>
 
-<!-- PAGE 8: PHOTOS -->
+<!-- PAGE 8: THREE HANGING PHOTOS -->
 
 <section class="page" id="page8">
   <div class="card">
     <div class="eyebrow">Little moments, big memories</div>
-    <h2>Our Beautiful Memories 💗</h2>
+    <h2>Three Little Pieces of You 💗</h2>
     <p>Every picture holds a little piece of happiness.</p>
 
     <div class="hanging-gallery">
       <div class="hanging-frame">
-        <img src="photo2.jpg.webp" alt="Meenal photo 1">
+        <img src="./photo6.jpg.jpeg" alt="Meenal photo 1">
       </div>
+
       <div class="hanging-frame">
-        <img src="photo3.jpg.webp" alt="Meenal photo 2">
+        <img src="./photo8.jpg.jpeg" alt="Meenal photo 2">
       </div>
+
       <div class="hanging-frame">
-        <img src="photo4.jpg.webp" alt="Meenal photo 3">
+        <img src="./photo9.jpg.jpeg" alt="Meenal photo 3">
       </div>
     </div>
 
@@ -519,7 +516,7 @@ onclick="toggleMusic()" style="display:none">
   </div>
 </section>
 
-<!-- PAGE 9: VIDEOS -->
+<!-- PAGE 9: VIDEO MEMORIES -->
 
 <section class="page" id="page9">
   <div class="card">
@@ -530,7 +527,7 @@ onclick="toggleMusic()" style="display:none">
     <div class="video-gallery">
       <div class="video-frame">
         <video controls playsinline preload="metadata">
-          <source src="video1.mp4.mp4" type="video/mp4">
+          <source src="./video1.jpg.mp4" type="video/mp4">
           Your browser does not support video playback.
         </video>
         <p class="video-caption">A beautiful memory with you ❤️</p>
@@ -538,7 +535,7 @@ onclick="toggleMusic()" style="display:none">
 
       <div class="video-frame">
         <video controls playsinline preload="metadata">
-          <source src="video2.mp4.mp4" type="video/mp4">
+          <source src="./video2.jpg.mp4" type="video/mp4">
           Your browser does not support video playback.
         </video>
         <p class="video-caption">Another moment I'll always treasure 💕</p>
@@ -556,29 +553,31 @@ onclick="toggleMusic()" style="display:none">
   <div class="card">
     <div class="eyebrow">My favourite person</div>
     <h2>Us, Forever ❤️</h2>
-    <p>All 12 photos and both videos, together in one little heart. ❤️</p>
+    <p>All our favourite photos and both videos, together in one little heart. ❤️</p>
 
     <div class="heart-gallery">
-      <img class="heart-item" src="photo2.jpg.webp" alt="Our photo memory 1" loading="lazy">
-      <img class="heart-item" src="photo3.jpg.webp" alt="Our photo memory 2" loading="lazy">
-      <img class="heart-item" src="photo4.jpg.webp" alt="Our photo memory 3" loading="lazy">
-      <img class="heart-item" src="photo5.jpg.webp" alt="Our photo memory 4" loading="lazy">
-      <img class="heart-item" src="photo6.jpg.webp" alt="Our photo memory 5" loading="lazy">
-      <img class="heart-item" src="photo7.jpg.webp" alt="Our photo memory 6" loading="lazy">
-      <img class="heart-item" src="photo8.jpg.webp" alt="Our photo memory 7" loading="lazy">
-      <img class="heart-item" src="photo9.jpg.webp" alt="Our photo memory 8" loading="lazy">
-      <img class="heart-item" src="photo10.jpg.webp" alt="Our photo memory 9" loading="lazy">
-      <img class="heart-item" src="photo11.jpg.webp" alt="Our photo memory 10" loading="lazy">
-      <img class="heart-item" src="photo12.jpg.webp" alt="Our photo memory 11" loading="lazy">
-      <img class="heart-item" src="photo13.jpg.webp" alt="Our photo memory 12" loading="lazy">
 
+      <!-- All 10 photos -->
+      <img class="heart-item" src="./photo4.jpg.jpeg" alt="Our photo memory 1" loading="lazy">
+      <img class="heart-item" src="./photo5.jpg.jpeg" alt="Our photo memory 2" loading="lazy">
+      <img class="heart-item" src="./photo6.jpg.jpeg" alt="Our photo memory 3" loading="lazy">
+      <img class="heart-item" src="./photo7.jpg.jpeg" alt="Our photo memory 4" loading="lazy">
+      <img class="heart-item" src="./photo8.jpg.jpeg" alt="Our photo memory 5" loading="lazy">
+      <img class="heart-item" src="./photo9.jpg.jpeg" alt="Our photo memory 6" loading="lazy">
+      <img class="heart-item" src="./photo10.jpg.jpeg" alt="Our photo memory 7" loading="lazy">
+      <img class="heart-item" src="./photo11.jpg.jpeg" alt="Our photo memory 8" loading="lazy">
+      <img class="heart-item" src="./photo12.jpg.jpeg" alt="Our photo memory 9" loading="lazy">
+      <img class="heart-item" src="./photo13.jpg.jpeg" alt="Our photo memory 10" loading="lazy">
+
+      <!-- Both videos -->
       <video class="heart-item" controls playsinline preload="metadata" aria-label="Our first video memory">
-        <source src="video1.mp4.mp4" type="video/mp4">
+        <source src="./video1.jpg.mp4" type="video/mp4">
       </video>
 
       <video class="heart-item" controls playsinline preload="metadata" aria-label="Our second video memory">
-        <source src="video2.mp4.mp4" type="video/mp4">
+        <source src="./video2.jpg.mp4" type="video/mp4">
       </video>
+
     </div>
 
     <div class="rose">💗 🌹 💗</div>
@@ -614,58 +613,45 @@ onclick="toggleMusic()" style="display:none">
 
 <script>
 
-// BACKGROUND MUSIC
-
 const song = document.getElementById("birthdaySong");
 const musicButton = document.getElementById("musicButton");
 
 let musicStarted = false;
 
-song.volume = 0.7;
+/* START MUSIC */
 
 function startMusic() {
+  musicButton.style.display = "block";
 
-  // Called directly from the first button click.
   song.play().then(() => {
     musicStarted = true;
-    musicButton.style.display = "block";
     musicButton.textContent = "🎵 Music on";
-  }).catch((error) => {
-    musicButton.style.display = "block";
+  }).catch(() => {
     musicButton.textContent = "▶ Play music";
-    console.log("Music playback error:", error);
   });
 }
 
-// MUSIC ON / OFF BUTTON
+/* MUSIC BUTTON */
 
 function toggleMusic() {
-
   if (song.paused) {
-
     song.play().then(() => {
       musicStarted = true;
       musicButton.textContent = "🎵 Music on";
-    }).catch((error) => {
+    }).catch(() => {
       musicButton.textContent = "▶ Play music";
-      console.log("Music playback error:", error);
     });
-
   } else {
-
     song.pause();
     musicButton.textContent = "🔇 Music off";
-
   }
 }
 
-// PAGE NAVIGATION
+/* PAGE NAVIGATION */
 
 function goToPage(number,petals=false,beginSong=false) {
 
-  if (beginSong) {
-    startMusic();
-  }
+  if (beginSong) startMusic();
 
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
@@ -681,7 +667,7 @@ function goToPage(number,petals=false,beginSong=false) {
   if (petals) makeRosePetals();
 }
 
-// ROSE PETALS
+/* ROSE PETALS */
 
 function makeRosePetals() {
 
@@ -719,7 +705,7 @@ function makeRosePetals() {
   }
 }
 
-// BACKGROUND SNOWFLAKES
+/* BACKGROUND SNOWFLAKES */
 
 function createSnowflakes() {
 
@@ -751,7 +737,7 @@ function createSnowflakes() {
   }
 }
 
-// PASSWORD BOX
+/* PASSWORD BOX */
 
 function showPassword() {
 
@@ -765,7 +751,7 @@ function showPassword() {
   makeRosePetals();
 }
 
-// UNLOCK FINAL MESSAGE
+/* UNLOCK FINAL MESSAGE */
 
 function unlockMessage() {
 
@@ -793,13 +779,13 @@ function unlockMessage() {
   }
 }
 
-// ENTER KEY SUPPORT
+/* ENTER KEY SUPPORT */
 
 document.getElementById("passcode").addEventListener("keydown",function(event) {
   if (event.key === "Enter") unlockMessage();
 });
 
-// INITIALIZE
+/* INITIALIZE */
 
 createSnowflakes();
 
