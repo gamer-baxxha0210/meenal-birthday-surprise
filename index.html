@@ -4,792 +4,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy 18th Birthday, Meenal ❤️</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --pink:#f8b8cb;
-  --deep:#bd416b;
-  --text:#74384e;
-}
-
-* {box-sizing:border-box;}
-
-body {
-  margin:0;
-  min-height:100vh;
-  overflow-x:hidden;
-  font-family:'Quicksand',sans-serif;
-  color:var(--text);
-  background:linear-gradient(135deg,#fff0f4,#fce0eb,#fff7f0);
-}
-
-.page {
-  display:none;
-  min-height:100vh;
-  width:100%;
-  padding:35px 18px;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  position:relative;
-  z-index:2;
-  animation:pageIn 1s ease both;
-}
-
-.page.active {display:flex;}
-
-@keyframes pageIn {
-  from {opacity:0;transform:translateY(18px);}
-  to {opacity:1;transform:translateY(0);}
-}
-
-.card {
-  width:min(760px,100%);
-  padding:clamp(25px,6vw,55px);
-  border:1px solid rgba(255,255,255,.85);
-  border-radius:30px;
-  background:rgba(255,255,255,.78);
-  box-shadow:0 15px 50px rgba(172,79,112,.15);
-  backdrop-filter:blur(10px);
-}
-
-h1,h2 {
-  font-family:'Great Vibes',cursive;
-  font-weight:400;
-  color:var(--deep);
-}
-
-h1 {
-  font-size:clamp(3.2rem,10vw,6.5rem);
-  line-height:1.15;
-  margin:12px 0 22px;
-}
-
-h2 {
-  font-size:clamp(2.5rem,7vw,4.5rem);
-  margin:5px 0 20px;
-}
-
-p {
-  font-size:clamp(1rem,2.7vw,1.25rem);
-  line-height:1.9;
-  margin:15px auto;
-}
-
-.eyebrow {
-  color:#bd7890;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  font-size:.8rem;
-  font-weight:700;
-}
-
-.rose {font-size:2rem;margin:10px;}
-
-button {
-  border:0;
-  border-radius:40px;
-  padding:15px 28px;
-  margin:15px 5px 0;
-  color:white;
-  background:linear-gradient(135deg,#d96d91,#b83d68);
-  font-family:'Quicksand',sans-serif;
-  font-size:1rem;
-  font-weight:700;
-  cursor:pointer;
-  box-shadow:0 7px 20px rgba(184,61,104,.25);
-  transition:transform .25s;
-}
-
-button:hover {transform:translateY(-3px);}
-
-.small-note {
-  font-size:.85rem;
-  color:#a77889;
-  margin-top:20px;
-}
-
-.letter {
-  position:relative;
-  padding:clamp(25px,5vw,45px);
-  border:2px solid #f4c5d3;
-  border-radius:8px 25px 8px 25px;
-  background:linear-gradient(rgba(255,250,247,.94),rgba(255,250,247,.94));
-  box-shadow:0 8px 25px rgba(130,70,90,.1);
-}
-
-.letter::before {
-  content:"🌹";
-  position:absolute;
-  top:-23px;
-  left:20px;
-  font-size:2rem;
-}
-
-.date {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(3.5rem,12vw,7rem);
-  color:#d34f7d;
-  text-shadow:0 0 12px #ffc2d5;
-  animation:sparkle 2s ease-in-out infinite alternate;
-}
-
-@keyframes sparkle {
-  to {text-shadow:0 0 20px #ff9fbe,0 0 35px #f8a9c3;}
-}
-
-/* Snowflakes */
-
-.snowflake {
-  position:fixed;
-  top:-20px;
-  z-index:1;
-  color:white;
-  opacity:.85;
-  pointer-events:none;
-  text-shadow:0 0 8px #e8a9bd;
-  animation:snowFall linear infinite;
-}
-
-@keyframes snowFall {
-  to {transform:translateY(110vh) rotate(360deg);}
-}
-
-/* Rose petals */
-
-.petal {
-  position:fixed;
-  top:-50px;
-  z-index:20;
-  pointer-events:none;
-  animation:petalFall linear forwards;
-}
-
-@keyframes petalFall {
-  0% {transform:translateY(-5vh) rotate(0deg);opacity:0;}
-  10% {opacity:1;}
-  100% {
-    transform:translateY(115vh) translateX(var(--drift)) rotate(700deg);
-    opacity:0;
-  }
-}
-
-/* Hanging photos */
-
-.hanging-gallery {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  margin:40px auto 30px;
-  max-width:600px;
-  align-items:start;
-}
-
-.hanging-frame {
-  position:relative;
-  padding:10px 10px 15px;
-  margin-top:35px;
-  background:white;
-  box-shadow:0 8px 22px rgba(115,54,76,.2);
-  animation:gentleSwing 4s ease-in-out infinite alternate;
-  transform-origin:top center;
-}
-
-.hanging-frame:nth-child(2) {
-  animation-delay:-.8s;
-  margin-top:5px;
-}
-
-.hanging-frame:nth-child(3) {
-  animation-delay:-1.5s;
-  margin-top:45px;
-}
-
-.hanging-frame::before {
-  content:"";
-  position:absolute;
-  width:2px;
-  height:45px;
-  background:#c99a83;
-  top:-45px;
-  left:50%;
-}
-
-.hanging-frame img {
-  display:block;
-  width:100%;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  background:#f8dce5;
-}
-
-@keyframes gentleSwing {
-  from {rotate:-2deg;}
-  to {rotate:2deg;}
-}
-
-/* Heart-shaped gallery */
-
-.heart-gallery {
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;
-  width:min(660px,100%);
-  margin:28px auto;
-  align-items:stretch;
-}
-
-.heart-gallery .heart-item {
-  min-width:0;
-  width:100%;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  display:block;
-  border:4px solid #fff;
-  border-radius:15px;
-  background:#f8dce5;
-  box-shadow:0 5px 16px rgba(190,66,111,.25);
-  animation:heartbeat 2.4s ease-in-out infinite;
-}
-
-/* Heart shape: 4 photos, 5 photos, 3 photos */
-
-.heart-gallery .heart-item:nth-child(1) {grid-area:1/1;}
-.heart-gallery .heart-item:nth-child(2) {grid-area:1/2;}
-.heart-gallery .heart-item:nth-child(3) {grid-area:1/4;}
-.heart-gallery .heart-item:nth-child(4) {grid-area:1/5;}
-
-.heart-gallery .heart-item:nth-child(5) {grid-area:2/1;}
-.heart-gallery .heart-item:nth-child(6) {grid-area:2/2;}
-.heart-gallery .heart-item:nth-child(7) {grid-area:2/3;}
-.heart-gallery .heart-item:nth-child(8) {grid-area:2/4;}
-.heart-gallery .heart-item:nth-child(9) {grid-area:2/5;}
-
-.heart-gallery .heart-item:nth-child(10) {grid-area:3/2;}
-.heart-gallery .heart-item:nth-child(11) {grid-area:3/3;}
-.heart-gallery .heart-item:nth-child(12) {grid-area:3/4;}
-
-.heart-gallery video.heart-item {cursor:pointer;}
-
-@keyframes heartbeat {
-  0%,100% {transform:scale(1);}
-  50% {transform:scale(1.035);}
-}
-
-/* Video memories */
-
-.video-gallery {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:22px;
-  max-width:620px;
-  margin:28px auto;
-}
-
-.video-frame {
-  padding:10px 10px 15px;
-  background:white;
-  border-radius:18px;
-  box-shadow:0 8px 22px rgba(115,54,76,.2);
-}
-
-.video-frame video {
-  display:block;
-  width:100%;
-  max-height:360px;
-  border-radius:12px;
-  background:#2b1820;
-}
-
-.video-caption {
-  margin:10px 0 0;
-  font-size:.95rem;
-  color:#a34d6d;
-  font-weight:700;
-}
-
-/* Password */
-
-.password-box {
-  margin:25px auto;
-  padding:22px;
-  border-radius:20px;
-  background:#fff1f5;
-  max-width:400px;
-}
-
-input {
-  width:min(260px,100%);
-  padding:13px 18px;
-  margin:10px;
-  border:2px solid #edb5c8;
-  border-radius:30px;
-  outline:none;
-  text-align:center;
-  font:600 1.1rem 'Quicksand',sans-serif;
-  color:var(--text);
-  letter-spacing:5px;
-}
-
-#error {
-  color:#c0395e;
-  min-height:22px;
-  font-size:.9rem;
-}
-
-.final-message {
-  display:none;
-  margin-top:25px;
-  padding:25px;
-  border-radius:20px;
-  background:linear-gradient(135deg,#fff0f5,#ffe0ea);
-  animation:pageIn 1s ease both;
-}
-
-.final-message.show {display:block;}
-
-.signature {
-  font-family:'Great Vibes',cursive;
-  color:#bd416b;
-  font-size:2.5rem;
-  margin-top:20px;
-}
-
-.music-control {
-  position:fixed;
-  z-index:30;
-  top:12px;
-  right:12px;
-  padding:10px 15px;
-  margin:0;
-  font-size:.85rem;
-}
-
-@media(max-width:520px) {
-  .hanging-gallery {gap:8px;}
-  .hanging-frame {padding:6px 6px 10px;}
-  .heart-gallery {gap:4px;}
-  .heart-gallery .heart-item {border-width:2px;border-radius:9px;}
-  .card {border-radius:22px;}
-}
+:root{--pink:#f8b8cb;--deep:#bd416b;--text:#74384e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Quicksand,sans-serif;color:var(--text);background:linear-gradient(135deg,#fff0f4,#fce0eb,#fff7f0)}
+.page{display:none;min-height:100vh;width:100%;padding:35px 18px;align-items:center;justify-content:center;text-align:center;position:relative;z-index:2;animation:pageIn .8s ease both}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{width:min(820px,100%);padding:clamp(24px,5vw,52px);border:1px solid #ffffffd9;border-radius:30px;background:#ffffffc7;box-shadow:0 15px 50px #ac4f7026;backdrop-filter:blur(10px)}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;color:var(--deep)}
+h1{font-size:clamp(3.2rem,10vw,6.5rem);line-height:1.15;margin:12px 0 22px}
+h2{font-size:clamp(2.5rem,7vw,4.5rem);margin:5px 0 20px}
+p{font-size:clamp(1rem,2.7vw,1.2rem);line-height:1.85;margin:15px auto}
+.eyebrow{color:#bd7890;letter-spacing:3px;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.rose{font-size:2rem;margin:12px}
+button{border:0;border-radius:40px;padding:14px 26px;margin:14px 5px 0;color:white;background:linear-gradient(135deg,#d96d91,#b83d68);font:700 1rem Quicksand,sans-serif;cursor:pointer;box-shadow:0 7px 20px #b83d6840}
+button:hover{transform:translateY(-2px)}
+.small-note{font-size:.85rem;color:#a77889;margin-top:20px}
+.letter{padding:clamp(22px,5vw,42px);border:2px solid #f4c5d3;border-radius:8px 25px;background:#fffaf7f2;box-shadow:0 8px 25px #82465a1a}
+.date{font-family:"Great Vibes",cursive;font-size:clamp(3.5rem,12vw,7rem);color:#d34f7d;text-shadow:0 0 12px #ffc2d5;animation:sparkle 2s ease-in-out infinite alternate}
+@keyframes sparkle{to{text-shadow:0 0 20px #ff9fbe,0 0 35px #f8a9c3}}
+.snowflake{position:fixed;top:-20px;z-index:1;color:white;opacity:.85;pointer-events:none;text-shadow:0 0 8px #e8a9bd;animation:snowFall linear infinite}
+@keyframes snowFall{to{transform:translateY(110vh) rotate(360deg)}}
+.petal{position:fixed;top:-50px;z-index:20;pointer-events:none;animation:petalFall linear forwards}
+@keyframes petalFall{0%{transform:translateY(-5vh) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(115vh) translateX(var(--drift)) rotate(700deg);opacity:0}}
+.hanging-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:40px auto 30px;max-width:600px}
+.hanging-frame{position:relative;padding:10px 10px 15px;margin-top:35px;background:white;box-shadow:0 8px 22px #73364c33;animation:swing 4s ease-in-out infinite alternate;transform-origin:top center}
+.hanging-frame:nth-child(2){animation-delay:-.8s;margin-top:5px}
+.hanging-frame:nth-child(3){animation-delay:-1.5s;margin-top:45px}
+.hanging-frame:before{content:"";position:absolute;width:2px;height:45px;background:#c99a83;top:-45px;left:50%}
+.hanging-frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+@keyframes swing{from{rotate:-2deg}to{rotate:2deg}}
+.heart-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:min(660px,100%);margin:28px auto;align-items:stretch}
+.heart-item{min-width:0;width:100%;aspect-ratio:1;object-fit:cover;display:block;border:4px solid white;border-radius:15px;background:#f8dce5;box-shadow:0 5px 16px #be426f40;animation:heartbeat 2.4s ease-in-out infinite}
+.heart-item:nth-child(1){grid-area:1/1}.heart-item:nth-child(2){grid-area:1/2}.heart-item:nth-child(3){grid-area:1/4}.heart-item:nth-child(4){grid-area:1/5}
+.heart-item:nth-child(5){grid-area:2/1}.heart-item:nth-child(6){grid-area:2/2}.heart-item:nth-child(7){grid-area:2/3}.heart-item:nth-child(8){grid-area:2/4}.heart-item:nth-child(9){grid-area:2/5}
+.heart-item:nth-child(10){grid-area:3/2}.heart-item:nth-child(11){grid-area:3/3}.heart-item:nth-child(12){grid-area:3/4}
+.heart-gallery video{cursor:pointer}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.opening-media{margin:32px auto 8px;padding-top:20px;border-top:1px solid #f0c5d4}
+.opening-media h2{font-size:clamp(2.2rem,6vw,3.4rem)}
+.opening-photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:650px;margin:20px auto}
+.opening-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid white;border-radius:12px;box-shadow:0 4px 12px #be426f30;background:#f8dce5}
+.opening-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:650px;margin:20px auto}
+.opening-videos .video-frame{min-width:0}
+.opening-videos video{display:block;width:100%;max-height:260px;background:#2b1820;border-radius:12px}
+.video-gallery{display:grid;grid-template-columns:1fr;gap:22px;max-width:620px;margin:28px auto}
+.video-frame{padding:10px 10px 15px;background:white;border-radius:18px;box-shadow:0 8px 22px #73364c33}
+.video-frame video{display:block;width:100%;max-height:360px;border-radius:12px;background:#2b1820}
+.video-caption{margin:10px 0 0;font-size:.95rem;color:#a34d6d;font-weight:700}
+.password-box{margin:25px auto;padding:22px;border-radius:20px;background:#fff1f5;max-width:420px}
+input{width:min(260px,100%);padding:13px 18px;margin:10px;border:2px solid #edb5c8;border-radius:30px;outline:none;text-align:center;font:600 1.1rem Quicksand,sans-serif;color:var(--text);letter-spacing:5px}
+#error{color:#c0395e;min-height:22px;font-size:.9rem}
+.final-message{display:none;margin-top:25px;padding:25px;border-radius:20px;background:linear-gradient(135deg,#fff0f5,#ffe0ea);animation:pageIn 1s ease both}
+.final-message.show{display:block}
+.signature{font-family:"Great Vibes",cursive;color:#bd416b;font-size:2.5rem;margin-top:20px}
+.music-control{position:fixed;z-index:30;top:12px;right:12px;padding:10px 15px;margin:0;font-size:.85rem}
+.media-status{font-size:.85rem;color:#a34d6d;min-height:1.3em}
+@media(max-width:520px){.opening-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.opening-videos{grid-template-columns:1fr}.hanging-gallery{gap:8px}.hanging-frame{padding:6px 6px 10px}.heart-gallery{gap:4px}.heart-item{border-width:2px;border-radius:9px}.card{border-radius:22px}}
 </style>
 </head>
-
 <body>
-
-<!-- BACKGROUND SONG -->
 <audio id="birthdaySong" loop preload="auto">
-  <source src="./audio.mp3.mpeg" type="audio/mpeg">
+  <source src="audio.mp3.mpeg" type="audio/mpeg">
 </audio>
-
-<button class="music-control" id="musicButton"
-onclick="toggleMusic()" style="display:none">
-🎵 Music on
-</button>
-
+<button class="music-control" id="musicButton" type="button" onclick="toggleMusic()">▶ Play music</button>
 <div id="snowContainer"></div>
 
-<!-- PAGE 1 -->
-
-<section class="page active" id="page1">
-  <div class="card">
-    <div class="rose">🌹 💗 🌹</div>
-    <div class="eyebrow">A little world made just for you</div>
-    <h1>Happy 18th Birthday,<br>Meri Rasmalai!</h1>
-    <p>Today is all about you, my favourite person. 💕</p>
-    <button onclick="goToPage(2,true,true)">A Secret Awaits 💌</button>
-    <p class="small-note">Made with all my love, just for you.</p>
+<section class="page active" id="page1"><div class="card">
+<div class="rose">🌹 💗 🌹</div><div class="eyebrow">A little world made just for you</div>
+<h1>Happy 18th Birthday,<br>Meri Rasmalai!</h1><p>Today is all about you, my favourite person. 💕</p>
+<button onclick="goToPage(2,true,true)">A Secret Awaits 💌</button>
+<div class="opening-media">
+  <h2>Our Photos & Videos 💗</h2>
+  <p>All our favourite memories, right here.</p>
+  <div class="opening-photos">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo4.jpg.jpeg" alt="Photo 1">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo5.jpg.jpeg" alt="Photo 2">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo6.jpg.jpeg" alt="Photo 3">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo7.jpg.jpeg" alt="Photo 4">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo8.jpg.jpeg" alt="Photo 5">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo9.jpg.jpeg" alt="Photo 6">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo10.jpg.jpeg" alt="Photo 7">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo11.jpg.jpeg" alt="Photo 8">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo12.jpg.jpeg" alt="Photo 9">
+    <img src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/photo13.jpg.jpeg" alt="Photo 10">
   </div>
-</section>
-
-<!-- PAGE 2 -->
-
-<section class="page" id="page2">
-  <div class="card">
-    <div class="rose">🌹</div>
-    <div class="eyebrow">A letter from my heart</div>
-    <h2>My Dearest Meenal,</h2>
-    <div class="letter">
-      <p>On your 18th birthday, I may not be there beside you, but I promise to be by your side, always and forever.</p>
-      <h2>I LOVE YOU! ❤️💕</h2>
-      <p>Forever yours,<br>Your Rasgulla 💗</p>
-    </div>
-    <button onclick="goToPage(3,true)">More Awaits 💗</button>
+  <div class="opening-videos">
+    <div class="video-frame"><video controls playsinline preload="metadata"><source src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/video1.jpg.mp4" type="video/mp4"></video></div>
+    <div class="video-frame"><video controls playsinline preload="metadata"><source src="https://raw.githubusercontent.com/gamer-baxxha0210/meenal-birthday-surprise/main/video2.jpg.mp4" type="video/mp4"></video></div>
   </div>
-</section>
+</div>
+<p class="small-note">Made with all my love, just for you.</p>
+</div></section>
 
-<!-- PAGE 3 -->
+<section class="page" id="page2"><div class="card">
+<div class="rose">🌹</div><div class="eyebrow">A letter from my heart</div><h2>My Dearest Meenal,</h2>
+<div class="letter"><p>On your 18th birthday, I may not be there beside you, but I promise to be by your side, always and forever.</p><h2>I LOVE YOU! ❤️💕</h2><p>Forever yours,<br>Your Rasgulla 💗</p></div>
+<button onclick="goToPage(3,true)">More Awaits 💗</button></div></section>
 
-<section class="page" id="page3">
-  <div class="card">
-    <div class="eyebrow">The day our story began</div>
-    <div class="date">2 June 2026</div>
-    <div class="rose">✨ 💞 ✨</div>
-    <p>On this day, I met the most amazing person in my life — my supporter, my soulmate, and my partner. I found everything I could ever ask for in one person. From that day until now, you haven't let me feel unloved, not even for a single day.</p>
-    <h2>I love you, meri sab kuch! ❤️💕</h2>
-    <button onclick="goToPage(4,true)">More of Our Story 💌</button>
-  </div>
-</section>
+<section class="page" id="page3"><div class="card">
+<div class="eyebrow">The day our story began</div><div class="date">2 June 2026</div><div class="rose">✨ 💞 ✨</div>
+<p>On this day, I met the most amazing person in my life — my supporter, my soulmate, and my partner. I found everything I could ever ask for in one person. From that day until now, you haven't let me feel unloved, not even for a single day.</p>
+<h2>I love you, meri sab kuch! ❤️💕</h2><button onclick="goToPage(4,true)">More of Our Story 💌</button></div></section>
 
-<!-- PAGE 4 -->
+<section class="page" id="page4"><div class="card"><div class="rose">🌷</div><div class="eyebrow">A little confession</div><h2>It all started somewhere...</h2>
+<div class="letter"><p>I started falling for you, but I hesitated because you were my sister's best friend. But then came the day you messaged me…</p></div>
+<button onclick="goToPage(5)">And Then… 💗</button></div></section>
 
-<section class="page" id="page4">
-  <div class="card">
-    <div class="rose">🌷</div>
-    <div class="eyebrow">A little confession</div>
-    <h2>It all started somewhere...</h2>
-    <div class="letter">
-      <p>I started falling for you, but I hesitated because you were my sister's best friend. But then came the day you messaged me…</p>
-    </div>
-    <button onclick="goToPage(5)">And Then… 💗</button>
-  </div>
-</section>
+<section class="page" id="page5"><div class="card"><div class="rose">🥹 💕</div><h2>I was like…</h2>
+<p style="font-size:clamp(1.5rem,5vw,2.4rem);font-weight:700">“Okayyy… maybe something could happen between us.”</p>
+<div class="rose">💗</div><button onclick="goToPage(6,true)">Keep Reading 🌹</button></div></section>
 
-<!-- PAGE 5 -->
+<section class="page" id="page6"><div class="card"><div class="eyebrow">The moment I'll always remember</div><h2>And that was it…</h2>
+<p>You finally said yes! I was so happy, so full of joy, that I just wanted to dance! ❤️</p><div class="rose">🌹 💃 💗 🥰 🌹</div>
+<button onclick="goToPage(7,true)">One More Thing 💌</button></div></section>
 
-<section class="page" id="page5">
-  <div class="card">
-    <div class="rose">🥹 💕</div>
-    <h2>I was like…</h2>
-    <p style="font-size:clamp(1.5rem,5vw,2.4rem);font-weight:700">
-      “Okayyy… maybe something could happen between us.”
-    </p>
-    <div class="rose">💗</div>
-    <button onclick="goToPage(6,true)">Keep Reading 🌹</button>
-  </div>
-</section>
+<section class="page" id="page7"><div class="card"><div class="rose">🌹</div><div class="letter">
+<h2>A Little Promise</h2><p>Please forgive me whenever I make mistakes. And you know I love you so, so much, Rasmalai. ❤️</p></div>
+<button onclick="goToPage(8,true)">Look What I Made for You 📸</button></div></section>
 
-<!-- PAGE 6 -->
+<section class="page" id="page8"><div class="card">
+<div class="eyebrow">Little moments, big memories</div><h2>Three Little Pieces of You 💗</h2><p>Every picture holds a little piece of happiness.</p>
+<div class="hanging-gallery">
+<div class="hanging-frame"><img src="photo6.jpg.jpeg" alt="Meenal photo 1"></div>
+<div class="hanging-frame"><img src="photo8.jpg.jpeg" alt="Meenal photo 2"></div>
+<div class="hanging-frame"><img src="photo9.jpg.jpeg" alt="Meenal photo 3"></div>
+</div>
+<div class="rose">🌹 💗 🌹</div><p>Every moment with you is a memory I want to keep forever.</p>
+<button onclick="goToPage(9,true)">Watch Our Videos 🎬</button><p class="small-note">Our memories make everything more beautiful.</p>
+</div></section>
 
-<section class="page" id="page6">
-  <div class="card">
-    <div class="eyebrow">The moment I'll always remember</div>
-    <h2>And that was it…</h2>
-    <p>You finally said yes! I was so happy, so full of joy, that I just wanted to dance! ❤️</p>
-    <div class="rose">🌹 💃 💗 🥰 🌹</div>
-    <button onclick="goToPage(7,true)">One More Thing 💌</button>
-  </div>
-</section>
+<section class="page" id="page9"><div class="card">
+<div class="eyebrow">A few moments to keep forever</div><h2>Our Little Videos 🎬💗</h2><p>Some memories are even more special when we can watch them again.</p>
+<div class="video-gallery">
+<div class="video-frame"><video controls playsinline preload="metadata"><source src="video1.jpg.mp4" type="video/mp4">Your browser does not support video playback.</video><p class="video-caption">A beautiful memory with you ❤️</p></div>
+<div class="video-frame"><video controls playsinline preload="metadata"><source src="video2.jpg.mp4" type="video/mp4">Your browser does not support video playback.</video><p class="video-caption">Another moment I'll always treasure 💕</p></div>
+</div>
+<div class="rose">🌹 💗 🌹</div><button onclick="goToPage(10,true)">One Last Surprise ❤️</button>
+</div></section>
 
-<!-- PAGE 7 -->
-
-<section class="page" id="page7">
-  <div class="card">
-    <div class="rose">🌹</div>
-    <div class="letter">
-      <h2>A Little Promise</h2>
-      <p>Please forgive me whenever I make mistakes. And you know I love you so, so much, Rasmalai. ❤️</p>
-    </div>
-    <button onclick="goToPage(8,true)">Look What I Made for You 📸</button>
-  </div>
-</section>
-
-<!-- PAGE 8: THREE HANGING PHOTOS -->
-
-<section class="page" id="page8">
-  <div class="card">
-    <div class="eyebrow">Little moments, big memories</div>
-    <h2>Three Little Pieces of You 💗</h2>
-    <p>Every picture holds a little piece of happiness.</p>
-
-    <div class="hanging-gallery">
-      <div class="hanging-frame">
-        <img src="./photo6.jpg.jpeg" alt="Meenal photo 1">
-      </div>
-
-      <div class="hanging-frame">
-        <img src="./photo8.jpg.jpeg" alt="Meenal photo 2">
-      </div>
-
-      <div class="hanging-frame">
-        <img src="./photo9.jpg.jpeg" alt="Meenal photo 3">
-      </div>
-    </div>
-
-    <div class="rose">🌹 💗 🌹</div>
-    <p>Every moment with you is a memory I want to keep forever.</p>
-
-    <button onclick="goToPage(9,true)">Watch Our Videos 🎬</button>
-    <p class="small-note">Our memories make everything more beautiful.</p>
-  </div>
-</section>
-
-<!-- PAGE 9: VIDEO MEMORIES -->
-
-<section class="page" id="page9">
-  <div class="card">
-    <div class="eyebrow">A few moments to keep forever</div>
-    <h2>Our Little Videos 🎬💗</h2>
-    <p>Some memories are even more special when we can watch them again.</p>
-
-    <div class="video-gallery">
-      <div class="video-frame">
-        <video controls playsinline preload="metadata">
-          <source src="./video1.jpg.mp4" type="video/mp4">
-          Your browser does not support video playback.
-        </video>
-        <p class="video-caption">A beautiful memory with you ❤️</p>
-      </div>
-
-      <div class="video-frame">
-        <video controls playsinline preload="metadata">
-          <source src="./video2.jpg.mp4" type="video/mp4">
-          Your browser does not support video playback.
-        </video>
-        <p class="video-caption">Another moment I'll always treasure 💕</p>
-      </div>
-    </div>
-
-    <div class="rose">🌹 💗 🌹</div>
-    <button onclick="goToPage(10,true)">One Last Surprise ❤️</button>
-  </div>
-</section>
-
-<!-- PAGE 10: HEART GALLERY AND FINAL SURPRISE -->
-
-<section class="page" id="page10">
-  <div class="card">
-    <div class="eyebrow">My favourite person</div>
-    <h2>Us, Forever ❤️</h2>
-    <p>All our favourite photos and both videos, together in one little heart. ❤️</p>
-
-    <div class="heart-gallery">
-
-      <!-- All 10 photos -->
-      <img class="heart-item" src="./photo4.jpg.jpeg" alt="Our photo memory 1" loading="lazy">
-      <img class="heart-item" src="./photo5.jpg.jpeg" alt="Our photo memory 2" loading="lazy">
-      <img class="heart-item" src="./photo6.jpg.jpeg" alt="Our photo memory 3" loading="lazy">
-      <img class="heart-item" src="./photo7.jpg.jpeg" alt="Our photo memory 4" loading="lazy">
-      <img class="heart-item" src="./photo8.jpg.jpeg" alt="Our photo memory 5" loading="lazy">
-      <img class="heart-item" src="./photo9.jpg.jpeg" alt="Our photo memory 6" loading="lazy">
-      <img class="heart-item" src="./photo10.jpg.jpeg" alt="Our photo memory 7" loading="lazy">
-      <img class="heart-item" src="./photo11.jpg.jpeg" alt="Our photo memory 8" loading="lazy">
-      <img class="heart-item" src="./photo12.jpg.jpeg" alt="Our photo memory 9" loading="lazy">
-      <img class="heart-item" src="./photo13.jpg.jpeg" alt="Our photo memory 10" loading="lazy">
-
-      <!-- Both videos -->
-      <video class="heart-item" controls playsinline preload="metadata" aria-label="Our first video memory">
-        <source src="./video1.jpg.mp4" type="video/mp4">
-      </video>
-
-      <video class="heart-item" controls playsinline preload="metadata" aria-label="Our second video memory">
-        <source src="./video2.jpg.mp4" type="video/mp4">
-      </video>
-
-    </div>
-
-    <div class="rose">💗 🌹 💗</div>
-
-    <button onclick="showPassword()">One Last Surprise ❤️</button>
-
-    <div class="password-box" id="passwordBox" style="display:none">
-      <h2 style="font-size:2.5rem">A Little Secret… 💌</h2>
-      <p>Only you know the key to my heart. Enter the secret passcode to unlock your final surprise.</p>
-
-      <input type="password" id="passcode"
-      placeholder="Enter passcode"
-      inputmode="numeric" maxlength="4">
-
-      <br>
-
-      <button onclick="unlockMessage()">Unlock My Message 💗</button>
-      <div id="error"></div>
-    </div>
-
-    <div class="final-message" id="finalMessage">
-      <div class="rose">🌹 💕 🌹</div>
-      <div class="eyebrow">From your Rasgulla, with love</div>
-      <h2>Happy 18th Birthday, Meenal!</h2>
-      <p>Even if I can't be with you on your birthday, I promise that you'll always find the same Priyanshu loving you, every single day.</p>
-      <h2>I love you so much, meri Rasmalai! ❤️💕</h2>
-      <p>Here's a little gift for you, from your Rasgulla — your hubby. 💗</p>
-      <div class="signature">Forever yours, Priyanshu</div>
-      <div class="rose">🌹 ❤️ 🌹</div>
-    </div>
-  </div>
-</section>
+<section class="page" id="page10"><div class="card">
+<div class="eyebrow">My favourite person</div><h2>Us, Forever ❤️</h2><p>All our favourite photos and both videos, together in one little heart. ❤️</p>
+<div class="heart-gallery">
+<img class="heart-item" src="photo4.jpg.jpeg" alt="Our photo memory 1" loading="lazy">
+<img class="heart-item" src="photo5.jpg.jpeg" alt="Our photo memory 2" loading="lazy">
+<img class="heart-item" src="photo6.jpg.jpeg" alt="Our photo memory 3" loading="lazy">
+<img class="heart-item" src="photo7.jpg.jpeg" alt="Our photo memory 4" loading="lazy">
+<img class="heart-item" src="photo8.jpg.jpeg" alt="Our photo memory 5" loading="lazy">
+<img class="heart-item" src="photo9.jpg.jpeg" alt="Our photo memory 6" loading="lazy">
+<img class="heart-item" src="photo10.jpg.jpeg" alt="Our photo memory 7" loading="lazy">
+<img class="heart-item" src="photo11.jpg.jpeg" alt="Our photo memory 8" loading="lazy">
+<img class="heart-item" src="photo12.jpg.jpeg" alt="Our photo memory 9" loading="lazy">
+<img class="heart-item" src="photo13.jpg.jpeg" alt="Our photo memory 10" loading="lazy">
+<video class="heart-item" controls playsinline preload="metadata" aria-label="Our first video memory"><source src="video1.jpg.mp4" type="video/mp4"></video>
+<video class="heart-item" controls playsinline preload="metadata" aria-label="Our second video memory"><source src="video2.jpg.mp4" type="video/mp4"></video>
+</div>
+<div class="rose">💗 🌹 💗</div><button onclick="showPassword()">One Last Surprise ❤️</button>
+<div class="password-box" id="passwordBox" style="display:none">
+<h2 style="font-size:2.5rem">A Little Secret… 💌</h2><p>Only you know the key to my heart. Enter the secret passcode to unlock your final surprise.</p>
+<input type="password" id="passcode" placeholder="Enter passcode" inputmode="numeric" maxlength="4"><br>
+<button onclick="unlockMessage()">Unlock My Message 💗</button><div id="error"></div>
+</div>
+<div class="final-message" id="finalMessage"><div class="rose">🌹 💕 🌹</div><div class="eyebrow">From your Rasgulla, with love</div>
+<h2>Happy 18th Birthday, Meenal!</h2><p>Even if I can't be with you on your birthday, I promise that you'll always find the same Priyanshu loving you, every single day.</p>
+<h2>I love you so much, meri Rasmalai! ❤️💕</h2><p>Here's a little gift for you, from your Rasgulla — your hubby. 💗</p>
+<div class="signature">Forever yours, Priyanshu</div><div class="rose">🌹 ❤️ 🌹</div></div>
+</div></section>
 
 <script>
+const song=document.getElementById("birthdaySong");
+const musicButton=document.getElementById("musicButton");
 
-const song = document.getElementById("birthdaySong");
-const musicButton = document.getElementById("musicButton");
-
-let musicStarted = false;
-
-/* START MUSIC */
-
-function startMusic() {
-  musicButton.style.display = "block";
-
-  song.play().then(() => {
-    musicStarted = true;
-    musicButton.textContent = "🎵 Music on";
-  }).catch(() => {
-    musicButton.textContent = "▶ Play music";
-  });
+function playSong(){
+  musicButton.style.display="block";
+  song.play().then(()=>{musicButton.textContent="🎵 Music on";})
+  .catch(()=>{musicButton.textContent="▶ Tap to play music";});
 }
-
-/* MUSIC BUTTON */
-
-function toggleMusic() {
-  if (song.paused) {
-    song.play().then(() => {
-      musicStarted = true;
-      musicButton.textContent = "🎵 Music on";
-    }).catch(() => {
-      musicButton.textContent = "▶ Play music";
-    });
-  } else {
-    song.pause();
-    musicButton.textContent = "🔇 Music off";
-  }
+function toggleMusic(){
+  if(song.paused){playSong();}
+  else{song.pause();musicButton.textContent="🔇 Music off";}
 }
-
-/* PAGE NAVIGATION */
-
-function goToPage(number,petals=false,beginSong=false) {
-
-  if (beginSong) startMusic();
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
+function goToPage(number,petals=false,beginSong=false){
+  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
   document.getElementById("page"+number).classList.add("active");
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-  if (petals) makeRosePetals();
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(beginSong)playSong();
+  if(petals)makeRosePetals();
 }
-
-/* ROSE PETALS */
-
-function makeRosePetals() {
-
-  const symbols = ["🌹","🌸","🌺","💗"];
-
-  for (let i=0;i<55;i++) {
-
-    setTimeout(() => {
-
-      const petal = document.createElement("div");
-
-      petal.className = "petal";
-
-      petal.textContent =
-        symbols[Math.floor(Math.random()*symbols.length)];
-
-      petal.style.left = Math.random()*100+"vw";
-
-      petal.style.fontSize =
-        (14+Math.random()*17)+"px";
-
-      petal.style.setProperty(
-        "--drift",
-        (Math.random()*180-90)+"px"
-      );
-
-      petal.style.animationDuration =
-        (5+Math.random()*5)+"s";
-
+function makeRosePetals(){
+  const symbols=["🌹","🌸","🌺","💗"];
+  for(let i=0;i<35;i++){
+    setTimeout(()=>{
+      const petal=document.createElement("div");
+      petal.className="petal";
+      petal.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      petal.style.left=Math.random()*100+"vw";
+      petal.style.fontSize=(14+Math.random()*17)+"px";
+      petal.style.setProperty("--drift",(Math.random()*180-90)+"px");
+      petal.style.animationDuration=(5+Math.random()*5)+"s";
       document.body.appendChild(petal);
-
-      setTimeout(() => petal.remove(),10500);
-
+      setTimeout(()=>petal.remove(),10500);
     },i*65);
   }
 }
-
-/* BACKGROUND SNOWFLAKES */
-
-function createSnowflakes() {
-
-  const container = document.getElementById("snowContainer");
-
-  const symbols = ["❄","❅","❆","✧"];
-
-  for (let i=0;i<28;i++) {
-
-    const snow = document.createElement("span");
-
-    snow.className = "snowflake";
-
-    snow.textContent =
-      symbols[Math.floor(Math.random()*symbols.length)];
-
-    snow.style.left = Math.random()*100+"vw";
-
-    snow.style.fontSize =
-      (10+Math.random()*15)+"px";
-
-    snow.style.animationDuration =
-      (9+Math.random()*12)+"s";
-
-    snow.style.animationDelay =
-      (-Math.random()*18)+"s";
-
+function createSnowflakes(){
+  const container=document.getElementById("snowContainer");
+  const symbols=["❄","❅","❆","✧"];
+  for(let i=0;i<28;i++){
+    const snow=document.createElement("span");
+    snow.className="snowflake";
+    snow.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.fontSize=(10+Math.random()*15)+"px";
+    snow.style.animationDuration=(9+Math.random()*12)+"s";
+    snow.style.animationDelay=(-Math.random()*18)+"s";
     container.appendChild(snow);
   }
 }
-
-/* PASSWORD BOX */
-
-function showPassword() {
-
-  document.getElementById("passwordBox").style.display = "block";
-
-  document.getElementById("passwordBox").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-
+function showPassword(){
+  document.getElementById("passwordBox").style.display="block";
+  document.getElementById("passwordBox").scrollIntoView({behavior:"smooth",block:"center"});
   makeRosePetals();
 }
-
-/* UNLOCK FINAL MESSAGE */
-
-function unlockMessage() {
-
-  const entered = document.getElementById("passcode").value;
-
-  const error = document.getElementById("error");
-
-  if (entered === "0210") {
-
+function unlockMessage(){
+  const entered=document.getElementById("passcode").value;
+  const error=document.getElementById("error");
+  if(entered==="0210"){
     document.getElementById("finalMessage").classList.add("show");
-
-    document.getElementById("passwordBox").style.display = "none";
-
-    document.getElementById("finalMessage").scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-
+    document.getElementById("passwordBox").style.display="none";
+    document.getElementById("finalMessage").scrollIntoView({behavior:"smooth",block:"center"});
     makeRosePetals();
-
-  } else {
-
-    error.textContent =
-      "Oops! That's not the secret key. Try again, my love. 💗";
-  }
+  }else{error.textContent="Oops! That's not the secret key. Try again, my love. 💗";}
 }
-
-/* ENTER KEY SUPPORT */
-
-document.getElementById("passcode").addEventListener("keydown",function(event) {
-  if (event.key === "Enter") unlockMessage();
-});
-
-/* INITIALIZE */
-
+document.getElementById("passcode").addEventListener("keydown",event=>{if(event.key==="Enter")unlockMessage();});
 createSnowflakes();
 
+/* Show a helpful warning if an uploaded file cannot be found. */
+document.querySelectorAll(".heart-gallery img,.hanging-gallery img").forEach(img=>{
+  img.addEventListener("error",()=>{img.alt="Could not load "+img.getAttribute("src")+" — check the exact GitHub filename.";img.style.background="#f3c8d6";});
+});
+document.querySelectorAll("video").forEach(video=>{
+  video.addEventListener("error",()=>{video.insertAdjacentHTML("afterend",'<p class="media-status">This video could not be loaded. Check its filename in the repository.</p>');},{once:true});
+});
+song.addEventListener("error",()=>{musicButton.textContent="Music file not found";});
 </script>
-
 </body>
 </html>
